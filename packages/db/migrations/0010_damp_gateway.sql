@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "can_access_practices" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+CREATE INDEX "practice_attempt_practice_status_started_idx" ON "practice_attempt" USING btree ("practice_id","status","started_at");

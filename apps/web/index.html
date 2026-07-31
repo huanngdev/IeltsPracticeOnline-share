@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      ;(() => {
+        const storageKey = 'ielts-practice-theme'
+        const storedTheme = window.localStorage.getItem(storageKey)
+        const theme =
+          storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+
+        document.documentElement.classList.add(theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+    <style>
+      html {
+        background: oklch(1 0 0);
+      }
+
+      html.dark {
+        background: oklch(0.148 0.004 228.8);
+      }
+
+      body {
+        margin: 0;
+      }
+
+      #initial-loader {
+        display: grid;
+        min-height: 100svh;
+        place-items: center;
+        background: inherit;
+        color: oklch(0.56 0.021 213.5);
+        font: 0.875rem/1.25rem system-ui, sans-serif;
+      }
+
+      #initial-loader-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      #initial-loader-spinner {
+        width: 1.5rem;
+        height: 1.5rem;
+        box-sizing: border-box;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 9999px;
+        color: oklch(0.488 0.243 264.376);
+        animation: initial-loader-spin 0.7s linear infinite;
+      }
+
+      html.dark #initial-loader {
+        color: oklch(0.723 0.014 214.4);
+      }
+
+      html.dark #initial-loader-spinner {
+        color: oklch(0.623 0.214 259.815);
+      }
+
+      @keyframes initial-loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <title>web</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="initial-loader" role="status" aria-live="polite">
+        <div id="initial-loader-content">
+          <div id="initial-loader-spinner" aria-hidden="true"></div>
+          <span>Loading page...</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

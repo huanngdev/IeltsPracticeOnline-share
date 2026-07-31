@@ -1,0 +1,35 @@
+{
+  "name": "hono",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun --external ffmpeg-static",
+    "lint": "eslint .",
+    "check-types": "tsc --noEmit",
+    "db:generate": "bun run --cwd ../../packages/db db:generate",
+    "db:migrate": "bun run --cwd ../../packages/db db:migrate"
+  },
+  "dependencies": {
+    "@openrouter/ai-sdk-provider": "^3.0.0",
+    "@repo/db": "*",
+    "@repo/shared": "*",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
+    "ai": "^7.0.18",
+    "better-auth": "^1.4.4",
+    "drizzle-orm": "^0.44.2",
+    "ffmpeg-static": "^5.3.0",
+    "hono": "^4.12.27",
+    "uploadthing": "^7.7.4",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^10.6.0",
+    "typescript": "~6.0.2"
+  }
+}

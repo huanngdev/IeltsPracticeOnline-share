@@ -1,0 +1,4 @@
+CREATE TYPE "public"."practice_question_interaction" AS ENUM('radio', 'checkbox', 'text', 'textarea', 'select', 'drag_and_drop', 'image_label');--> statement-breakpoint
+CREATE TYPE "public"."practice_question_type" AS ENUM('multiple_choice_single', 'multiple_choice_multiple', 'true_false_not_given', 'yes_no_not_given', 'matching_information', 'matching_headings', 'matching_features', 'matching_sentence_endings', 'sentence_completion', 'summary_completion', 'note_completion', 'table_completion', 'flow_chart_completion', 'diagram_label_completion', 'short_answer', 'form_completion', 'matching', 'plan_map_diagram_labeling');--> statement-breakpoint
+ALTER TABLE "practice_question_group" ALTER COLUMN "question_type" SET DATA TYPE "public"."practice_question_type" USING "question_type"::"public"."practice_question_type";--> statement-breakpoint
+ALTER TABLE "practice_question_group" ADD COLUMN "interaction_type" "practice_question_interaction" DEFAULT 'text' NOT NULL;
